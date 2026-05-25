@@ -1,15 +1,31 @@
-// Array para armazenar as escolhas de culturas do usuário
-let cicloCultivo = [];
-let saudeSolo = 50; // Começa em um nível neutro (50%)
+// --- CONTROLE DO MENU HAMBÚRGUER ---
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('nav-menu');
 
-// Elementos da interface do usuário
+hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active');
+});
+
+// Fecha o menu automaticamente quando o usuário clica em um link (melhor usabilidade)
+document.querySelectorAll('.nav-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+    });
+});
+
+
+// --- LÓGICA DO SIMULADOR DE ROTAÇÃO DE CULTURAS ---
+let cicloCultivo = [];
+let saudeSolo = 50; 
+
 const btnPlantar = document.getElementById('btn-plantar');
 const btnReset = document.getElementById('btn-reset');
 const selectCultura = document.getElementById('cultura');
 const barraSaude = document.getElementById('barra-saude');
 const msgStatus = document.getElementById('mensagem-status');
 
-// Monitorar clique do botão de plantar
 btnPlantar.addEventListener('click', () => {
     if (cicloCultivo.length >= 3) {
         alert('O ciclo de 3 etapas está cheio! Reinicie para tentar outra estratégia.');
@@ -23,7 +39,6 @@ btnPlantar.addEventListener('click', () => {
     calcularImpactoSolo();
 });
 
-// Monitorar clique do botão de reiniciar
 btnReset.addEventListener('click', () => {
     cicloCultivo = [];
     saudeSolo = 50;
@@ -42,22 +57,19 @@ btnReset.addEventListener('click', () => {
 function atualizarInterfaceVisual() {
     const indexAtual = cicloCultivo.length;
     const slotModificado = document.getElementById(`slot${indexAtual}`);
-    const nomePlanta = selectCultura.options[selectCultura.selectedIndex].text.split(' (')[0];
+    const nomePlanta = selectCultura.options[selectCultura.selectedIndex].text.split(' (');
     
-    slotModificado.textContent = nomePlanta;
+    slotModificado.textContent = nomePlanta[0];
     slotModificado.classList.add('ocupado');
 }
 
 function calcularImpactoSolo() {
-    // Se o usuário repetir a mesma planta consecutivamente, o solo perde saúde (Monocultura)
     if (cicloCultivo.length > 1 && cicloCultivo[cicloCultivo.length - 1] === cicloCultivo[cicloCultivo.length - 2]) {
         saudeSolo -= 25;
     } else {
-        // Alternar plantas diferentes gera ganho ecológico de sustentabilidade
         saudeSolo += 15;
     }
 
-    // Limitar os valores da saúde entre 0% e 100%
     if (saudeSolo > 100) saudeSolo = 100;
     if (saudeSolo < 0) saudeSolo = 0;
 
@@ -86,3 +98,4 @@ function analisarResultadoFinal() {
         msgStatus.style.color = "#2e3d30";
     }
 }
+

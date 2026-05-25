@@ -11,12 +11,19 @@ body {
     line-height: 1.6;
 }
 
+/* Estrutura do Cabeçalho e Navbar */
 header {
     background-color: #1e5631;
     color: #ffffff;
-    text-align: center;
-    padding: 2.5rem 1rem;
     border-bottom: 5px solid #a4c639;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #143d22;
 }
 
 .tag-agrinho {
@@ -28,11 +35,53 @@ header {
     font-size: 0.9rem;
 }
 
-h1 {
-    margin-top: 0.5rem;
-    font-size: 2.2rem;
+.nav-menu {
+    display: flex;
+    gap: 20px;
+    list-style: none;
 }
 
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-menu a:hover {
+    color: #a4c639;
+}
+
+/* Estilização do Botão Hambúrguer */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    background: none;
+    border: none;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    transition: 0.3s;
+}
+
+/* Banner interno do Header */
+.header-banner {
+    text-align: center;
+    padding: 2.5rem 1rem;
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Estrutura de Layout do Conteúdo */
 main {
     max-width: 900px;
     margin: 2rem auto;
@@ -45,6 +94,7 @@ section {
     border-radius: 8px;
     margin-bottom: 1.5rem;
     box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    scroll-margin-top: 80px; /* Evita que o topo suma sob a navbar ao navegar */
 }
 
 h2 {
@@ -54,6 +104,7 @@ h2 {
     padding-bottom: 0.3rem;
 }
 
+/* Controles do Simulador */
 .controles {
     display: flex;
     gap: 10px;
@@ -93,10 +144,6 @@ button:hover {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
-}
-
-@media (max-width: 600px) {
-    .dashboard { grid-template-columns: 1fr; }
 }
 
 .campo-visual {
@@ -154,3 +201,44 @@ footer {
     font-size: 0.9rem;
     margin-top: 3rem;
 }
+
+/* --- REGRAS DE RESPONSIVIDADE (Telas menores/Celular) --- */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    /* Transforma o menu em uma cortina suspensa */
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        background-color: #143d22;
+        text-align: center;
+        padding: 1rem 0;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        z-index: 1000;
+    }
+
+    /* Classe ativada via JavaScript */
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu li {
+        margin: 10px 0;
+    }
+
+    .dashboard { 
+        grid-template-columns: 1fr; 
+    }
+
+    /* Efeito de rotação no ícone hambúrguer quando ativo */
+    .hamburger.active .bar:nth-child(2) { opacity: 0; }
+    .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+}
+

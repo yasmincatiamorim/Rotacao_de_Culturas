@@ -8,12 +8,31 @@
 </head>
 <body>
     <header>
-        <div class="logo-area">
-            <!-- Espaço focado no contexto do programa do Sistema FAEP/SENAR-PR -->
-            <span class="tag-agrinho">Agrinho 2026</span>
+        <nav class="navbar">
+            <div class="logo-area">
+                <span class="tag-agrinho">Agrinho 2026</span>
+            </div>
+            
+            <!-- Menu de Navegação com 4 itens -->
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#conceito">Conceito</a></li>
+                <li><a href="#simulador">Simulador</a></li>
+                <li><a href="#importancia">Importância</a></li>
+                <li><a href="#diretrizes">Diretrizes</a></li>
+            </ul>
+
+            <!-- Botão do Menu Hambúrguer -->
+            <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </nav>
+        
+        <div class="header-banner">
+            <h1>Agro Forte, Futuro Sustentável</h1>
+            <p class="subtitle">Equilíbrio entre produção e meio ambiente através da Rotação de Culturas</p>
         </div>
-        <h1>Agro Forte, Futuro Sustentável</h1>
-        <p class="subtitle">Equilíbrio entre produção e meio ambiente através da Rotação de Culturas</p>
     </header>
 
     <main>
@@ -53,6 +72,17 @@
                 </div>
             </div>
         </section>
+
+        <!-- Novas seções correspondentes aos itens do menu -->
+        <section id="importancia">
+            <h2>Importância para o Paraná</h2>
+            <p>No modelo agrícola paranaense, a rotação quebra ciclos de doenças fitossanitárias e otimiza a produtividade da safra e safrinha, garantindo a viabilidade econômica do produtor rural.</p>
+        </section>
+
+        <section id="diretrizes">
+            <h2>Diretrizes Agrinho</h2>
+            <p>Este portal segue os critérios de pesquisa científica, criatividade pedagógica e foco em soluções de sustentabilidade exigidos pelo regulamento oficial do concurso.</p>
+        </section>
     </main>
 
     <footer>
@@ -62,3 +92,4 @@
     <script src="script.js"></script>
 </body>
 </html>
+
