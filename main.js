@@ -2,12 +2,14 @@
 const hamburger = document.getElementById('hamburger');
 const navMenu = document.getElementById('nav-menu');
 
-hamburger.addEventListener('click', () => {
+// Evento de clique corrigido
+hamburger.addEventListener('click', (e) => {
+    e.preventDefault();
     hamburger.classList.toggle('active');
     navMenu.classList.toggle('active');
 });
 
-// Fecha o menu automaticamente quando o usuário clica em um link (melhor usabilidade)
+// Fecha o menu ao clicar em qualquer link
 document.querySelectorAll('.nav-menu a').forEach(link => {
     link.addEventListener('click', () => {
         hamburger.classList.remove('active');
@@ -16,7 +18,7 @@ document.querySelectorAll('.nav-menu a').forEach(link => {
 });
 
 
-// --- LÓGICA DO SIMULADOR DE ROTAÇÃO DE CULTURAS ---
+// --- SIMULADOR DE ROTAÇÃO ---
 let cicloCultivo = [];
 let saudeSolo = 50; 
 
@@ -98,4 +100,5 @@ function analisarResultadoFinal() {
         msgStatus.style.color = "#2e3d30";
     }
 }
+
 

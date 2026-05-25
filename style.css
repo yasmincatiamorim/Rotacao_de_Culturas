@@ -11,7 +11,6 @@ body {
     line-height: 1.6;
 }
 
-/* Estrutura do Cabeçalho e Navbar */
 header {
     background-color: #1e5631;
     color: #ffffff;
@@ -24,6 +23,8 @@ header {
     align-items: center;
     padding: 1rem 2rem;
     background-color: #143d22;
+    position: relative; /* ESSENCIAL: Referência para o menu do celular */
+    z-index: 1001;      /* Mantém a barra acima de tudo */
 }
 
 .tag-agrinho {
@@ -52,7 +53,6 @@ header {
     color: #a4c639;
 }
 
-/* Estilização do Botão Hambúrguer */
 .hamburger {
     display: none;
     cursor: pointer;
@@ -60,6 +60,7 @@ header {
     border: none;
     flex-direction: column;
     gap: 5px;
+    z-index: 1002;
 }
 
 .bar {
@@ -70,7 +71,6 @@ header {
     transition: 0.3s;
 }
 
-/* Banner interno do Header */
 .header-banner {
     text-align: center;
     padding: 2.5rem 1rem;
@@ -81,7 +81,6 @@ h1 {
     margin-bottom: 0.5rem;
 }
 
-/* Estrutura de Layout do Conteúdo */
 main {
     max-width: 900px;
     margin: 2rem auto;
@@ -94,7 +93,7 @@ section {
     border-radius: 8px;
     margin-bottom: 1.5rem;
     box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-    scroll-margin-top: 80px; /* Evita que o topo suma sob a navbar ao navegar */
+    scroll-margin-top: 80px;
 }
 
 h2 {
@@ -104,7 +103,6 @@ h2 {
     padding-bottom: 0.3rem;
 }
 
-/* Controles do Simulador */
 .controles {
     display: flex;
     gap: 10px;
@@ -202,19 +200,18 @@ footer {
     margin-top: 3rem;
 }
 
-/* --- REGRAS DE RESPONSIVIDADE (Telas menores/Celular) --- */
+/* --- RESPONSIVIDADE (MOBILE) --- */
 @media (max-width: 768px) {
     .hamburger {
         display: flex;
     }
 
-    /* Transforma o menu em uma cortina suspensa */
     .nav-menu {
         display: none;
         flex-direction: column;
         width: 100%;
         position: absolute;
-        top: 60px;
+        top: 100%; /* Fixa o menu exatamente abaixo do navbar */
         left: 0;
         background-color: #143d22;
         text-align: center;
@@ -223,22 +220,22 @@ footer {
         z-index: 1000;
     }
 
-    /* Classe ativada via JavaScript */
     .nav-menu.active {
-        display: flex;
+        display: flex; /* Exibe o menu quando ativo */
     }
 
     .nav-menu li {
-        margin: 10px 0;
+        margin: 12px 0;
     }
 
     .dashboard { 
         grid-template-columns: 1fr; 
     }
 
-    /* Efeito de rotação no ícone hambúrguer quando ativo */
+    /* Animação do ícone Hambúrguer */
     .hamburger.active .bar:nth-child(2) { opacity: 0; }
     .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
     .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 }
+
 
