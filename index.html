@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinho 2026 - Rotação de Culturas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-area">
+            <!-- Espaço focado no contexto do programa do Sistema FAEP/SENAR-PR -->
+            <span class="tag-agrinho">Agrinho 2026</span>
+        </div>
+        <h1>Agro Forte, Futuro Sustentável</h1>
+        <p class="subtitle">Equilíbrio entre produção e meio ambiente através da Rotação de Culturas</p>
+    </header>
+
+    <main>
+        <section id="conceito">
+            <h2>O que é Rotação de Culturas?</h2>
+            <p>É uma técnica agrícola que alterna de forma planejada diferentes espécies de plantas na mesma área. Isso evita a degradação do solo, reduz pragas e melhora os nutrientes da terra sem depender excessivamente de insumos químicos.</p>
+        </section>
+
+        <section id="simulador">
+            <h2>Simulador Interativo de Solo</h2>
+            <p>Monte o seu ciclo de cultivo de 3 etapas. Escolha plantas diferentes para manter o solo saudável!</p>
+            
+            <div class="controles">
+                <label for="cultura">Selecione a Planta:</label>
+                <select id="cultura">
+                    <option value="soja">Soja (Leguminosa - Fixa Nitrogênio)</option>
+                    <option value="milho">Milho (Gramínea - Alta Palhada)</option>
+                    <option value="trigo">Trigo (Cereal de Inverno - Proteção)</option>
+                </select>
+                <button id="btn-plantar">Plantar Etapa</button>
+                <button id="btn-reset">Reiniciar Ciclo</button>
+            </div>
+
+            <div class="dashboard">
+                <div class="campo-visual">
+                    <div class="slot" id="slot1">Vazio</div>
+                    <div class="slot" id="slot2">Vazio</div>
+                    <div class="slot" id="slot3">Vazio</div>
+                </div>
+
+                <div class="status-solo">
+                    <h3>Status de Sustentabilidade do Solo</h3>
+                    <div class="barra-progresso">
+                        <div id="barra-saude" style="width: 50%;"></div>
+                    </div>
+                    <p id="mensagem-status">Solo neutro. Comece o planejamento de rotação.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto Educativo desenvolvido em conformidade com as diretrizes do Programa Agrinho 2026.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

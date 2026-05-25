@@ -1,0 +1,156 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f4;
+    color: #2e3d30;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #1e5631;
+    color: #ffffff;
+    text-align: center;
+    padding: 2.5rem 1rem;
+    border-bottom: 5px solid #a4c639;
+}
+
+.tag-agrinho {
+    background-color: #a4c639;
+    color: #1e5631;
+    padding: 0.3rem 0.8rem;
+    font-weight: bold;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+h1 {
+    margin-top: 0.5rem;
+    font-size: 2.2rem;
+}
+
+main {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+section {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+h2 {
+    color: #1e5631;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 0.3rem;
+}
+
+.controles {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+select, button {
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+button {
+    background-color: #1e5631;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background-color: #143d22;
+}
+
+#btn-reset {
+    background-color: #8b0000;
+}
+
+#btn-reset:hover {
+    background-color: #5a0000;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .dashboard { grid-template-columns: 1fr; }
+}
+
+.campo-visual {
+    display: flex;
+    gap: 10px;
+    justify-content: space-around;
+}
+
+.slot {
+    flex: 1;
+    background-color: #8b5a2b;
+    color: white;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border-radius: 6px;
+    text-align: center;
+    border: 3px dashed #664220;
+    padding: 5px;
+}
+
+.slot.ocupado {
+    border-style: solid;
+    background-color: #4a752c;
+    border-color: #3b5e23;
+}
+
+.barra-progresso {
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    height: 25px;
+    width: 100%;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+#barra-saude {
+    height: 100%;
+    background-color: #a4c639;
+    transition: width 0.4s ease;
+}
+
+#mensagem-status {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #2e3d30;
+    color: #cedebd;
+    font-size: 0.9rem;
+    margin-top: 3rem;
+}
